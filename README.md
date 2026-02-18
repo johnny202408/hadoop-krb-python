@@ -143,3 +143,4 @@ tests/
   property/           # Hypothesis property-based tests
   integration/        # End-to-end tests (requires running stack)
 ```
+
