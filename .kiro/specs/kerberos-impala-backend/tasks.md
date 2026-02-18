@@ -152,7 +152,7 @@ Incrementally build the Python FastAPI backend with Kerberos authentication and 
     - Exit with code 1 on `ValidationError` (missing config) or `FileNotFoundError` (missing keytab)
     - _Requirements: 1.1, 1.3, 2.6, 5.6_
 
-- [-] 10. Checkpoint — full application
+- [x] 10. Checkpoint — full application
   - Ensure all unit and property tests pass, ask the user if questions arise.
 
 - [ ] 11. Docker infrastructure
