@@ -155,8 +155,8 @@ Incrementally build the Python FastAPI backend with Kerberos authentication and 
 - [x] 10. Checkpoint — full application
   - Ensure all unit and property tests pass, ask the user if questions arise.
 
-- [ ] 11. Docker infrastructure
-  - [ ] 11.1 Write `docker/Dockerfile` for the backend
+- [x] 11. Docker infrastructure
+  - [x] 11.1 Write `docker/Dockerfile` for the backend
     - Base image: `python:3.11-slim`
     - Install `krb5-user` and `libkrb5-dev` system packages for `kinit` and GSSAPI
     - Copy `requirements.txt`, run `pip install`, copy `app/`
@@ -164,25 +164,25 @@ Incrementally build the Python FastAPI backend with Kerberos authentication and 
     - Entrypoint: `uvicorn app.main:app --host 0.0.0.0 --port 8000`
     - _Requirements: 6.3, 7.2_
 
-  - [ ] 11.2 Write `krb5/krb5.conf`
+  - [x] 11.2 Write `krb5/krb5.conf`
     - Template with `[libdefaults]`, `[realms]`, and `[domain_realm]` sections
     - Use environment-substitutable values for `KRB5_REALM` and `KRB5_KDC`
     - _Requirements: 5.3, 6.1, 7.3_
 
-  - [ ] 11.3 Write `docker/kdc-init.sh`
+  - [x] 11.3 Write `docker/kdc-init.sh`
     - Wait for KDC to be ready (poll `kadmin.local` until success)
     - Create Kerberos principals: `backend@REALM` and `impala/hive@REALM`
     - Export keytab for `backend@REALM` to the shared `keytabs/` volume
     - _Requirements: 6.1, 6.5, 6.6_
 
-  - [ ] 11.4 Write `docker/hive-site.xml`
+  - [x] 11.4 Write `docker/hive-site.xml`
     - Configure HiveServer2 with Kerberos authentication enabled
     - Set `hive.server2.authentication=KERBEROS`
     - Set `hive.server2.authentication.kerberos.principal=impala/hive@REALM`
     - Set `hive.server2.authentication.kerberos.keytab` to the shared keytab path
     - _Requirements: 6.2_
 
-  - [ ] 11.5 Write `docker-compose.yml`
+  - [x] 11.5 Write `docker-compose.yml`
     - Define services: `kdc`, `kdc-init`, `hive`, `backend`
     - `kdc`: MIT KDC image, exposes port 88
     - `kdc-init`: runs `kdc-init.sh`, `depends_on: kdc`, mounts `keytabs/` volume
@@ -191,12 +191,12 @@ Incrementally build the Python FastAPI backend with Kerberos authentication and 
     - Define named volume `keytabs`
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
 
-- [ ] 12. README and final wiring
+- [x] 12. README and final wiring
   - Write `README.md` with: prerequisites, `docker-compose up` quickstart, environment variable reference, example `curl` commands for each endpoint
   - Add `keytabs/` to `.gitignore`
   - _Requirements: 7.6_
 
-- [ ] 13. Final checkpoint — full stack
+- [x] 13. Final checkpoint — full stack
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
