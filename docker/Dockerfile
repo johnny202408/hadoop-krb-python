@@ -15,10 +15,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application source
 COPY app/ ./app/
+COPY docker/backend-entrypoint.sh /backend-entrypoint.sh
+RUN chmod +x /backend-entrypoint.sh
 
-# Point Kerberos client at the mounted krb5.conf
+# Point Kerberos client at the mounted krb5.conf (overridden at runtime by entrypoint)
 ENV KRB5_CONFIG=/etc/krb5/krb5.conf
 
 EXPOSE 8000
 
-ENTRYPOINT ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+ENTRYPOINT ["/backend-entrypoint.sh"]

@@ -37,15 +37,17 @@ class ImpalaConnectionPool:
 
     # ── Public API ────────────────────────────────────────────────────────────
 
-    def acquire(self):
+    def acquire(self, timeout: float | None = None):
         """
-        Get a connection from the pool, blocking up to impala_query_timeout seconds.
+        Get a connection from the pool, blocking up to timeout seconds
+        (defaults to impala_query_timeout).
 
         Raises:
             queue.Empty: when no connection becomes available within the timeout.
                          Callers should map this to a 503 response.
         """
-        return self._pool.get(timeout=self._settings.impala_query_timeout)
+        t = timeout if timeout is not None else self._settings.impala_query_timeout
+        return self._pool.get(timeout=t)
 
     def release(self, conn) -> None:
         """
@@ -89,21 +91,24 @@ class ImpalaConnectionPool:
     # ── Internal helpers ──────────────────────────────────────────────────────
 
     def _create_connection(self):
-        """Create a new impyla connection with GSSAPI auth (Req 2.1, 2.5)."""
+        """Create a new impyla connection using the configured auth mechanism (Req 2.1, 2.5)."""
         s = self._settings
         logger.debug(
-            "Creating impyla connection to %s:%s (database=%s, tls=%s)",
+            "Creating impyla connection to %s:%s (database=%s, tls=%s, auth=%s)",
             s.impala_host, s.impala_port, s.impala_database, s.impala_use_tls,
+            s.impala_auth_mechanism,
         )
-        return impala_dbapi.connect(
+        kwargs = dict(
             host=s.impala_host,
             port=s.impala_port,
             database=s.impala_database,
-            auth_mechanism="GSSAPI",
-            kerberos_service_name="impala",
+            auth_mechanism=s.impala_auth_mechanism,
             use_ssl=s.impala_use_tls,
             ca_cert=s.impala_ca_cert,
         )
+        if s.impala_auth_mechanism == "GSSAPI":
+            kwargs["kerberos_service_name"] = "impala"
+        return impala_dbapi.connect(**kwargs)
 
     def _validate_connection(self, conn) -> bool:
         """Ping the connection by executing SELECT 1. Returns True if healthy."""

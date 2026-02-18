@@ -406,9 +406,9 @@ def test_health_status_reflects_component_state(kerberos_ok, impala_ok):
     mock_krb_manager.is_tgt_valid.return_value = kerberos_ok
 
     if impala_ok:
-        mock_executor.list_databases.return_value = ["default"]
+        mock_executor.ping.return_value = True
     else:
-        mock_executor.list_databases.side_effect = Exception("impala down")
+        mock_executor.ping.return_value = False
 
     app = _make_app(mock_executor, mock_krb_manager)
 

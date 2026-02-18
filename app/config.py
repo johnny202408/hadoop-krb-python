@@ -51,3 +51,4 @@ class Settings(BaseSettings):
     impala_pool_min: int = 2
     impala_pool_max: int = 10
     impala_query_timeout: int = 60              # seconds
+    impala_auth_mechanism: str = "GSSAPI"       # "GSSAPI" | "NOSASL" | "PLAIN"

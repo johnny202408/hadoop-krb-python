@@ -18,12 +18,14 @@ logger = logging.getLogger(__name__)
 
 # klist date formats vary by platform/version; try both common patterns.
 _KLIST_DATE_PATTERNS = [
-    # "MM/DD/YYYY HH:MM:SS"  (MIT Kerberos on Linux)
+    # "MM/DD/YYYY HH:MM:SS"  (MIT Kerberos on Linux, 4-digit year)
     re.compile(r"(\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}:\d{2})"),
+    # "MM/DD/YY HH:MM:SS"   (MIT Kerberos on Debian/Ubuntu, 2-digit year)
+    re.compile(r"(\d{2}/\d{2}/\d{2}\s+\d{2}:\d{2}:\d{2})"),
     # "DD-Mon-YYYY HH:MM:SS" (some macOS / Heimdal variants)
     re.compile(r"(\d{2}-\w{3}-\d{4}\s+\d{2}:\d{2}:\d{2})"),
 ]
-_KLIST_DATE_FMTS = ["%m/%d/%Y %H:%M:%S", "%d-%b-%Y %H:%M:%S"]
+_KLIST_DATE_FMTS = ["%m/%d/%Y %H:%M:%S", "%m/%d/%y %H:%M:%S", "%d-%b-%Y %H:%M:%S"]
 
 
 def _parse_tgt_expiry(klist_output: str) -> datetime | None:

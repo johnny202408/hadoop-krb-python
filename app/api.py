@@ -77,10 +77,7 @@ def health_check(
     kerberos_status = "ok" if krb_manager.is_tgt_valid() else "error"
 
     impala_status = "ok"
-    try:
-        executor.list_databases()
-    except Exception as exc:
-        logger.warning("Impala health ping failed: %s", exc)
+    if not executor.ping(timeout=3.0):
         impala_status = "error"
 
     overall = "ok" if kerberos_status == "ok" and impala_status == "ok" else "degraded"

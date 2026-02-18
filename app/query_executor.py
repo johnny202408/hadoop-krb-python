@@ -88,6 +88,53 @@ class QueryExecutor:
                 except Exception:
                     pass
 
+    def ping(self, timeout: float = 3.0) -> bool:
+        """
+        Lightweight connectivity check for health endpoint.
+
+        Tries to acquire from the pool first; if the pool is empty (e.g. warmup
+        failed because the DB wasn't ready yet), falls back to creating a fresh
+        connection directly so the health check reflects current reachability.
+        Returns False on any failure.
+        """
+        conn = None
+        from_pool = True
+        try:
+            conn = self._pool.acquire(timeout=timeout)
+        except Exception:
+            # Pool empty — try a direct connection so health reflects live state
+            from_pool = False
+            try:
+                conn = self._pool._create_connection()
+            except Exception:
+                return False
+
+        try:
+            cursor = conn.cursor()
+            try:
+                cursor.execute("SELECT 1")
+                return True
+            finally:
+                try:
+                    cursor.close()
+                except Exception:
+                    pass
+        except Exception:
+            return False
+        finally:
+            if conn is not None:
+                if from_pool:
+                    self._pool.release(conn)
+                else:
+                    # Return the fresh connection to the pool if there's room
+                    try:
+                        self._pool._pool.put_nowait(conn)
+                    except Exception:
+                        try:
+                            conn.close()
+                        except Exception:
+                            pass
+
     # ── Internal helpers ──────────────────────────────────────────────────────
 
     @staticmethod

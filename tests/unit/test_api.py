@@ -120,7 +120,7 @@ def test_query_pool_exhausted_returns_503(mock_executor, mock_krb_manager):
 
 def test_health_both_ok(mock_executor, mock_krb_manager):
     mock_krb_manager.is_tgt_valid.return_value = True
-    mock_executor.list_databases.return_value = ["default"]
+    mock_executor.ping.return_value = True
     app = make_app(mock_executor, mock_krb_manager)
     resp = call(app, "get", "/health")
     assert resp.status_code == 200
@@ -132,7 +132,7 @@ def test_health_both_ok(mock_executor, mock_krb_manager):
 
 def test_health_kerberos_error(mock_executor, mock_krb_manager):
     mock_krb_manager.is_tgt_valid.return_value = False
-    mock_executor.list_databases.return_value = ["default"]
+    mock_executor.ping.return_value = True
     app = make_app(mock_executor, mock_krb_manager)
     resp = call(app, "get", "/health")
     assert resp.status_code == 200
@@ -144,7 +144,7 @@ def test_health_kerberos_error(mock_executor, mock_krb_manager):
 
 def test_health_impala_error(mock_executor, mock_krb_manager):
     mock_krb_manager.is_tgt_valid.return_value = True
-    mock_executor.list_databases.side_effect = Exception("connection refused")
+    mock_executor.ping.return_value = False
     app = make_app(mock_executor, mock_krb_manager)
     resp = call(app, "get", "/health")
     assert resp.status_code == 200
@@ -156,7 +156,7 @@ def test_health_impala_error(mock_executor, mock_krb_manager):
 
 def test_health_both_error(mock_executor, mock_krb_manager):
     mock_krb_manager.is_tgt_valid.return_value = False
-    mock_executor.list_databases.side_effect = Exception("down")
+    mock_executor.ping.return_value = False
     app = make_app(mock_executor, mock_krb_manager)
     resp = call(app, "get", "/health")
     assert resp.status_code == 200
