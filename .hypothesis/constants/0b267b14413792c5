@@ -1,0 +1,4 @@
+# file: /home/tx27243/dev/py105/app/kerberos_manager.py
+# hypothesis_version: 6.151.9
+
+['%d-%b-%Y %H:%M:%S', '%m/%d/%Y %H:%M:%S', '-kt', '-s', 'keytab', 'kinit', 'klist', 'krbtgt/', 'replace']

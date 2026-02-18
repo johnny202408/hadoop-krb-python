@@ -1,0 +1,4 @@
+# file: /home/tx27243/dev/py105/app/config.py
+# hypothesis_version: 6.151.9
+
+[300, 21050, '.env', 'default', 'keytab', 'utf-8']

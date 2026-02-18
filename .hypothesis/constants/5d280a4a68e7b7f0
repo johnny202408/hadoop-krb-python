@@ -1,0 +1,4 @@
+# file: /home/tx27243/dev/py105/app/connection_pool.py
+# hypothesis_version: 6.151.9
+
+['GSSAPI', 'KerberosManager', 'SELECT 1', 'impala']
