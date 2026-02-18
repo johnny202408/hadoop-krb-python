@@ -144,15 +144,15 @@ Incrementally build the Python FastAPI backend with Kerberos authentication and 
     - For all 4 combinations of `(kerberos_ok, impala_ok)`, the `status` field must be `"ok"` iff both are `"ok"`
     - _Feature: kerberos-impala-backend, Property 5_
 
-- [ ] 9. Application entry point and wiring
-  - [ ] 9.1 Implement `app/main.py`
+- [x] 9. Application entry point and wiring
+  - [x] 9.1 Implement `app/main.py`
     - Create FastAPI app instance and include router from `api.py`
     - `startup` lifespan event: load `Settings`, instantiate `KerberosManager`, call `authenticate()`, instantiate `ImpalaConnectionPool`, warm pool, start `renewal_loop`
     - `shutdown` lifespan event: drain connection pool
     - Exit with code 1 on `ValidationError` (missing config) or `FileNotFoundError` (missing keytab)
     - _Requirements: 1.1, 1.3, 2.6, 5.6_
 
-- [ ] 10. Checkpoint — full application
+- [-] 10. Checkpoint — full application
   - Ensure all unit and property tests pass, ask the user if questions arise.
 
 - [ ] 11. Docker infrastructure
